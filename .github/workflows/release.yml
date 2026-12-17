@@ -55,6 +55,9 @@ jobs:
           bash release.sh
 
       - name: Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           files: compress/*
+          fail_on_unmatched_files: true
+          prerelease: false
+          token: ${{ secrets.MY_TOKEN }}
